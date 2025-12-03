@@ -1,0 +1,55 @@
+# SSH Commands for Hostinger Deployment
+# Copy and paste these commands after connecting via SSH
+
+# Connect to server
+ssh -p 65002 u414283222@145.14.149.22
+
+# Navigate to project directory
+cd /home/u414283222/domains/alemtayaz.com/public_html/newcode
+
+# Set file permissions
+chmod -R 775 storage
+chmod -R 775 bootstrap/cache
+
+# Install dependencies
+composer install --optimize-autoloader --no-dev
+
+# Create storage symbolic link
+php artisan storage:link
+
+# Clear all caches
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+php artisan cache:clear
+
+# Cache for production
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+# Optimize application
+php artisan optimize
+
+# Generate application key (if needed)
+php artisan key:generate
+
+# Run migrations (if needed)
+# php artisan migrate --force
+
+# Check PHP version
+php -v
+
+# Check Laravel version
+php artisan --version
+
+# View recent logs
+tail -n 50 storage/logs/laravel.log
+
+# Check disk space
+df -h
+
+# Check file permissions
+ls -la storage/
+ls -la bootstrap/cache/
+
